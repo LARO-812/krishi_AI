@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2a">
+    <title>Krishi AI - Smart Farming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <h2>Krishi AI</h2>
+                <small>Your Smart Farming Companion</small>
+            </div>
+        </div>
+        <button class="language-btn" onclick="changeLanguage()">EN ▾</button>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="home" class="page active">
+
+            <div class="welcome">
+                <p>WELCOME TO KRISHI AI</p>
+                <h1>Grow smarter.<br>Farm better. 🌾</h1>
+                <p>Your digital farming companion is ready to help.</p>
+            </div>
+
+            <div class="weather-card">
+                <div>
+                    <small>WEATHER OVERVIEW</small>
+                    <h2 id="temperature">--°C</h2>
+                    <p id="weatherText">Weather information unavailable</p>
+                    <small id="weatherLocation">Set your location</small>
+                </div>
+                <div class="weather-icon">⛅</div>
+            </div>
+
+            <h3 class="section-title">What do you need today?</h3>
+
+            <div class="feature-grid">
+
+                <div class="feature" onclick="showPage('chat')">
+                    <span>🤖</span>
+                    <h3>AI Assistant</h3>
+                    <p>Ask farming questions</p>
+                </div>
+
+                <div class="feature" onclick="showPage('doctor')">
+                    <span>🌿</span>
+                    <h3>Plant Doctor</h3>
+                    <p>Check crop problems</p>
+                </div>
+
+                <div class="feature" onclick="showPage('crops')">
+                    <span>🌾</span>
+                    <h3>Crop Manager</h3>
+                    <p>Manage your crops</p>
+                </div>
+
+                <div class="feature" onclick="showPage('soil')">
+                    <span>🧪</span>
+                    <h3>Soil Analysis</h3>
+                    <p>Understand your soil</p>
+                </div>
+
+                <div class="feature" onclick="showPage('market')">
+                    <span>📈</span>
+                    <h3>Market Prices</h3>
+                    <p>Check crop prices</p>
+                </div>
+
+                <div class="feature" onclick="showPage('weather')">
+                    <span>🌦️</span>
+                    <h3>Weather</h3>
+                    <p>Weather information</p>
+                </div>
+
+            </div>
+
+            <div class="assistant-banner" onclick="showPage('chat')">
+                <div>
+                    <small>NEED FARMING ADVICE?</small>
+                    <h3>Talk to Krishi AI</h3>
+                    <p>Ask anything about farming.</p>
+                </div>
+                <span>💬</span>
+            </div>
+
+            <!-- DEVELOPER ABOUT CARD -->
+            <div class="assistant-banner" onclick="showPage('about')">
+                <div>
+                    <small>ABOUT THIS PROJECT</small>
+                    <h3>Meet the Developer</h3>
+                    <p>Project details and RL Labs credits.</p>
+                </div>
+                <span>👨‍💻</span>
+            </div>
+
+        </section>
+
+        <!-- ABOUT PROJECT -->
+        <section id="about" class="page">
+
+            <div class="page-heading">
+                <h2>🌱 About Krishi AI</h2>
+                <p>A smart farming assistant by RL Labs.</p>
+            </div>
+
+            <div class="welcome">
+                <p>ACADEMIC PROJECT</p>
+                <h1>Krishi AI 🌾</h1>
+                <p>Your Smart Farming Companion</p>
+            </div>
+
+            <div class="form-card">
+
+                <h3>👨‍💻 Developer Details</h3>
+                <h2>Ziyan Desai</h2>
+                <p>Developer & Project Creator</p>
+
+                <hr>
+
+                <h3>RL Labs</h3>
+                <p>Learn – Decide – Act – Fail.</p>
+
+                <hr>
+
+                <h3>🏫 Institution</h3>
+                <p>Maratha Mandal Engineering College</p>
+                <p>Belagavi, Karnataka</p>
+
+                <hr>
+
+                <h3>Department</h3>
+                <p>Mechanical Engineering</p>
+
+                <hr>
+
+                <h3>📋 Project Objectives</h3>
+                <p>
+                    To make agricultural information easier to access
+                    through a simple digital platform.
+                </p>
+
+                <ul>
+                    <li>Farming question assistance</li>
+                    <li>Crop management</li>
+                    <li>Plant health information</li>
+                    <li>Soil information</li>
+                    <li>Weather information</li>
+                    <li>Agricultural market information</li>
+                </ul>
+
+                <hr>
+
+                <h3>Project Vision</h3>
+                <p>
+                    To explore how artificial intelligence and
+                    digital technology can support farmers.
+                </p>
+
+                <hr>
+
+                <p><b>Designed and developed by RL Labs</b></p>
+                <p>Academic Project – 2026</p>
+
+            </div>
+
+        </section>
+
+        <!-- AI CHATBOT -->
+        <section id="chat" class="page">
+
+            <div class="page-heading">
+                <h2>🤖 Krishi Assistant</h2>
+                <p>Your AI-powered farming companion</p>
+            </div>
+
+            <div class="chat-container">
+
+                <div class="chat-status">
+                    <span class="online-dot"></span>
+                    Krishi AI Assistant
+                    <small>Farming support</small>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="message bot">
+                        <div class="avatar">🌱</div>
+                        <div class="bubble">
+                            Namaste! Welcome to Krishi AI.
+
+                            I'm your farming assistant. I can help with crops, soil, fertilizers, irrigation, weather and plant problems.
+
+                            How can I help you today?
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="suggestions">
+                    <button onclick="quickAsk('How can I improve soil health?')">
+                        Soil health
+                    </button>
+                    <button onclick="quickAsk('How do I identify plant diseases?')">
+                        Plant diseases
+                    </button>
+                    <button onclick="quickAsk('Explain irrigation methods')">
+                        Irrigation
+                    </button>
+                </div>
+
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask your farming question..."
+                        onkeydown="if(event.key==='Enter') sendMessage()"
+                    >
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+
+                <small class="chat-note">
+                    AI-generated guidance should be verified before taking important farming decisions.
+                </small>
+
+            </div>
+        </section>
+
+        <!-- PLANT DOCTOR -->
+        <section id="doctor" class="page">
+
+            <div class="page-heading">
+                <h2>🌿 Plant Doctor</h2>
+                <p>Check possible crop health problems.</p>
+            </div>
+
+            <div class="upload-card">
+                <div class="upload-icon">📷</div>
+                <h3>Upload a crop photograph</h3>
+                <p>Take or select a photo of the affected plant.</p>
+
+                <input type="file" id="plantImage" accept="image/*">
+
+                <div id="imagePreview"></div>
+
+                <button class="primary-btn" onclick="analyzePlant()">
+                    Analyze Plant
+                </button>
+
+                <div id="plantResult"></div>
+            </div>
+
+        </section>
+
+        <!-- CROP MANAGER -->
+        <section id="crops" class="page">
+
+            <div class="page-heading">
+                <h2>🌾 Crop Manager</h2>
+                <p>Keep track of your farming activities.</p>
+            </div>
+
+            <div class="form-card">
+                <h3>Add a Crop</h3>
+
+                <input id="cropName" placeholder="Crop name">
+
+                <input id="cropArea" type="number" placeholder="Farm area (acres)">
+
+                <input id="cropDate" type="date">
+
+                <button class="primary-btn" onclick="addCrop()">
+                    + Add Crop
+                </button>
+            </div>
+
+            <h3 class="section-title">My Crops</h3>
+
+            <div id="cropList" class="crop-list">
+                <p class="empty">No crops added yet.</p>
+            </div>
+
+        </section>
+
+        <!-- SOIL ANALYSIS -->
+        <section id="soil" class="page">
+
+            <div class="page-heading">
+                <h2>🧪 Soil Analysis</h2>
+                <p>Understand your soil test results.</p>
+            </div>
+
+            <div class="form-card">
+                <h3>Enter Soil Test Values</h3>
+
+                <label>Soil pH</label>
+                <input id="soilPH" type="number" step="0.1" placeholder="Example: 6.5">
+
+                <label>Nitrogen (N)</label>
+                <input id="soilN" type="number" placeholder="Value in mg/kg">
+
+                <label>Phosphorus (P)</label>
+                <input id="soilP" type="number" placeholder="Value in mg/kg">
+
+                <label>Potassium (K)</label>
+                <input id="soilK" type="number" placeholder="Value in mg/kg">
+
+                <button class="primary-btn" onclick="analyzeSoil()">
+                    Analyze Soil
+                </button>
+
+                <div id="soilResult"></div>
+            </div>
+
+        </section>
+
+        <!-- MARKET -->
+        <section id="market" class="page">
+
+            <div class="page-heading">
+                <h2>📈 Market Information</h2>
+                <p>Explore agricultural market prices.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Market Price Search</h3>
+                <input id="marketCrop" placeholder="Enter crop name">
+                <input id="marketState" placeholder="Enter state">
+                <button class="primary-btn" onclick="searchMarket()">
+                    Search Prices
+                </button>
+                <div id="marketResult"></div>
+                <p class="disclaimer">
+                    Live market prices will be connected to an agricultural data source.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- WEATHER -->
+        <section id="weather" class="page">
+
+            <div class="page-heading">
+                <h2>🌦️ Weather</h2>
+                <p>Weather information for your farming location.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Check Local Weather</h3>
+                <input id="weatherCity" placeholder="Enter city or district">
+                <button class="primary-btn" onclick="getWeather()">
+                    Check Weather
+                </button>
+                <div id="weatherResult"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" onclick="showPage('home',this)">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('chat',this)">
+            <span>🤖</span>
+            <small>AI Chat</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('doctor',this)">
+            <span>🌿</span>
+            <small>Doctor</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('crops',this)">
+            <span>🌾</span>
+            <small>My Crops</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('weather',this)">
+            <span>☀️</span>
+            <small>Weather</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
